@@ -47,7 +47,7 @@ local sources = {
     }),
     null_ls.builtins.diagnostics.cppcheck,
     null_ls.builtins.diagnostics.hadolint,
-    null_ls.builtins.diagnostics.markdownlint,
+    -- null_ls.builtins.diagnostics.markdownlint,
     null_ls.builtins.diagnostics.golangci_lint,
     null_ls.builtins.formatting.clang_format.with({
         filetypes = { "c", "cpp", "objc", "objcpp" },

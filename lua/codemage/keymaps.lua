@@ -122,8 +122,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
 ---
 --- not sure i have gotten this to work properly, but it should be fine
 function M.set_format_bindings()
-    -- vim.keymap.set("n", "<localleader>f", ":Format<CR>")
-    -- vim.keymap.set("n", "<localleader>F", ":FormatWrite<CR>")
     vim.keymap.set("n", "<localleader>f", function()
         vim.lsp.buf.format({
             async = true,
@@ -142,6 +140,10 @@ function M.set_format_bindings()
         })
         vim.cmd("write")
     end, { desc = "Format and write buffer" })
+
+    -- range formatting (only highlighted lines)
+    vim.keymap.set("x", "<localleader>f", "gw", { desc = "Format selection" })
+    vim.keymap.set("x", "<localleader>F", "gw<cmd>write<CR>", { desc = "Format selection and write" })
 end
 
 -- Pretty diagnositics with trobule
