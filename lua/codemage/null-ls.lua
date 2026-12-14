@@ -38,6 +38,12 @@ local sources = {
             "typescriptreact",
             "vue",
         },
+        extra_args = function(params)
+            if params.ft == "markdown" then
+                return { "--prose-wrap", "always", "--print-width", "80" }
+            end
+            return {}
+        end,
     }),
     null_ls.builtins.diagnostics.cppcheck,
     null_ls.builtins.diagnostics.hadolint,
@@ -77,7 +83,7 @@ local sources = {
 }
 
 local attach_to_lsp = function(client, bufnr)
-    local ignore_formatting_for_filetypes = { "python" }
+    local ignore_formatting_for_filetypes = { "python", "markdown" }
     local filetype = vim.bo[bufnr].filetype
 
     if

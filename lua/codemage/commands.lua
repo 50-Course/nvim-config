@@ -36,9 +36,22 @@ autocmd("BufReadPost", {
     end,
 })
 
-autocmd({ "FileReadPre", "BufRead" }, {
+-- disable conceal on JSON and markdown files
+autocmd("FileType", {
     pattern = { "json", "jsonc", "markdown" },
     callback = function()
         vim.wo.conceallevel = 0
+    end,
+})
+
+-- Enforce 80-character limit on Markdown files
+local markdown_limit = augroup("MarkdownCharLimit", { clear = true })
+autocmd("FileType", {
+    group = markdown_limit,
+    pattern = "markdown",
+    callback = function()
+        vim.opt_local.textwidth = 80
+        vim.opt_local.colorcolumn = "80"
+        vim.opt_local.formatoptions:append("t")
     end,
 })

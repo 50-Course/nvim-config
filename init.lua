@@ -115,7 +115,7 @@ require("packer").startup(function(use)
     -- GitHub Co-pilot
     --
     -- So i finally found a way to disable this stuff - setting `opt` to true lol
-    use({ "github/copilot.vim", opt = true })
+    use({ "github/copilot.vim", opt = false })
 
     -- Glow for markdown preview
     use({

@@ -122,8 +122,26 @@ vim.api.nvim_create_autocmd("TermOpen", {
 ---
 --- not sure i have gotten this to work properly, but it should be fine
 function M.set_format_bindings()
-    vim.keymap.set("n", "<localleader>f", ":Format<CR>")
-    vim.keymap.set("n", "<localleader>F", ":FormatWrite<CR>")
+    -- vim.keymap.set("n", "<localleader>f", ":Format<CR>")
+    -- vim.keymap.set("n", "<localleader>F", ":FormatWrite<CR>")
+    vim.keymap.set("n", "<localleader>f", function()
+        vim.lsp.buf.format({
+            async = true,
+            filter = function(client)
+                return client.name == "null-ls"
+            end,
+        })
+    end, { desc = "Format buffer" })
+
+    vim.keymap.set("n", "<localleader>F", function()
+        vim.lsp.buf.format({
+            async = false,
+            filter = function(client)
+                return client.name == "null-ls"
+            end,
+        })
+        vim.cmd("write")
+    end, { desc = "Format and write buffer" })
 end
 
 -- Pretty diagnositics with trobule
